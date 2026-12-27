@@ -16,7 +16,7 @@ main>section+section{margin-top:72px}main>.last{margin-top:12px!important}
 header{display:flex;align-items:center;gap:24px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font:700 21px "Inter Tight",sans-serif;letter-spacing:-.04em;text-decoration:none}
 nav{display:flex;align-items:center;gap:22px;margin-right:auto}nav .x{display:grid;place-items:center;min-width:28px}nav a{color:var(--soft);text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{color:#fff}
-.wallet{position:relative}#wallet{background:var(--hot);color:#1c0a00}#wallet.on{background:#1b1b19;color:#fff}
+.logo img{flex:none}.wallet{position:relative;flex:none}#wallet{white-space:nowrap}#wallet{background:var(--hot);color:#1c0a00}#wallet.on{background:#1b1b19;color:#fff}
 #menu{position:absolute;right:0;top:52px;z-index:9;width:260px;background:#1b1b19;border-radius:18px;padding:8px;display:grid;gap:4px;box-shadow:0 20px 50px #000}
 #menu button,#menu a{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 12px;border-radius:12px;background:none;text-align:left;text-decoration:none;font-weight:600}#menu button:hover,#menu a:hover{background:#2b2b28}#menu img{width:26px;height:26px;border-radius:7px}#menu p{padding:10px 12px;color:var(--soft);font-size:14px}
 
@@ -62,5 +62,5 @@ main>.doc>section{margin-top:44px}.doc section h2{font-size:28px}.doc p,.doc ul,
 .doc table{width:100%;border-collapse:collapse}.doc th,.doc td{text-align:left;padding:11px 0;border-bottom:1px solid #d7d7cf}.doc code{overflow-wrap:anywhere;font-size:14px}
 
 @media(max-width:820px){.game{grid-template-columns:minmax(0,1fr)}.card{border-radius:26px}main>section+section{margin-top:56px}}
-@media(max-width:560px){header{gap:14px}nav{gap:14px}nav a[href="/#how"]{display:none}#wallet{padding:0 14px}footer p{margin:0}}
+@media(max-width:560px){header{gap:14px}nav{gap:14px}nav a[href="/#how"]{display:none}#wallet{padding:0 14px}#wallet span{display:none}footer p{margin:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

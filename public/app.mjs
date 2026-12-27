@@ -55,7 +55,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.
 $('adult').onchange=draw;
 
 /* Wallet */
-function drawWallet(){$('wallet').textContent=account?short(account.address):'Connect wallet';$('wallet').classList.toggle('on',!!account)}
+function drawWallet(){$('wallet').innerHTML=account?esc(short(account.address)):'Connect<span>&nbsp;wallet</span>';$('wallet').classList.toggle('on',!!account)}
 const esc=s=>String(s).replace(/[<>&"]/g,c=>`&#${c.charCodeAt(0)};`);
 function menu(open){$('menu').hidden=!open;$('wallet').setAttribute('aria-expanded',open);if(!open)return;
   $('menu').innerHTML=account?'<button data-do="copy">Copy address</button><button data-do="off">Disconnect</button>':wallets.length?wallets.map((w,i)=>`<button data-w="${i}">${/^data:image\//.test(w.icon||'')?`<img src="${esc(w.icon)}" alt="">`:''}${esc(w.name)}</button>`).join(''):`<p>No Solana wallet found in this browser.</p><a href="https://phantom.app/ul/browse/${encodeURIComponent(location.origin+'/')}?ref=${encodeURIComponent(location.origin)}">Open in Phantom app</a><a href="https://phantom.app/download">Get Phantom</a>`;$('menu').querySelector('button,a')?.focus()}
