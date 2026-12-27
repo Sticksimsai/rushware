@@ -94,7 +94,7 @@ h1{font-size:clamp(38px,4.3vw,56px)}h1 span{display:inline-block;animation:rise 
 .who{border-top:1px solid var(--line)}.who button{display:grid;grid-template-columns:18px 1fr auto;gap:14px;align-items:center;width:100%;background:none;border-radius:0;border-bottom:1px solid var(--line);text-align:left;padding:0;min-height:50px;font-weight:500;color:var(--soft);transition:color .2s,padding .25s var(--out)}.who button:hover,.who button:focus-visible{color:#fff;padding-left:8px}.who u{width:16px;height:16px}.who b{color:#fff;font-variant-numeric:tabular-nums}
 .fine{margin-top:26px;color:var(--soft);font-size:15px}.fine summary{cursor:pointer;color:#fff;font-weight:500;padding:12px 0}.fine p{max-width:80ch}
 
-.foot{border-top:1px solid var(--line);padding:32px 0 60px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;color:var(--soft);font-size:14px}.foot a{color:#fff;font-size:16px;font-weight:600;padding:10px 0}.foot p{flex:1 1 300px;margin-left:auto}
+
 .wallet{position:relative;flex:none}#wallet{white-space:nowrap}#wallet{background:var(--hot);color:#1c0a00}#wallet.on{background:#1b1b19;color:#fff}
 #menu{position:absolute;right:0;top:52px;z-index:9;width:260px;background:#1b1b19;border-radius:18px;padding:8px;display:grid;gap:4px;box-shadow:0 20px 50px #000}
 #menu button,#menu a{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 12px;border-radius:12px;background:none;text-align:left;text-decoration:none;font-weight:600}#menu button:hover,#menu a:hover{background:#2b2b28}#menu img{width:26px;height:26px;border-radius:7px}#menu p{padding:10px 12px;color:var(--soft);font-size:14px}
