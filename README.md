@@ -6,9 +6,8 @@ There is no build step and no server. Run it with `python3 -m http.server 8000 -
 
 ## Files
 
-- `public/index.html`, `public/style.css`, `public/app.mjs`: the game page
-- `public/docs/index.html`: the docs
-- `public/satrush.mjs`: reads Sat Rush's rounds from Solana. Byte offsets come from the `@satrush/client` package, so check them if Sat Rush upgrades.
+- `public/index.html`, `public/home.css`, `public/home.js`: the home page and game. It reads Sat Rush's rounds from Solana; byte offsets come from the `@satrush/client` package, so check them if Sat Rush upgrades.
+- `public/docs/index.html`, `public/style.css`: the docs
 - `public/prize.mjs`: wallet connection and ticket entry
 - `public/rules.mjs`, `public/prizes.json`: prize rules and settings
 - `prizes/settle.mjs`: works out who won

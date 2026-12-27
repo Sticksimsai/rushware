@@ -1,88 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Rushware: free tickets, real RUSH</title>
-  <meta name="description" content="Pick 7 blocks, hit 3 live Sat Rush rounds in a row and win RUSH. Free to enter.">
-  <link rel="canonical" href="https://rushware.xyz/">
-  <meta property="og:title" content="Rushware">
-  <meta property="og:description" content="Pick 7 blocks. Hit 3 in a row. Win RUSH, free.">
-  <meta property="og:image" content="https://rushware.xyz/share.jpg">
-  <meta property="og:url" content="https://rushware.xyz/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@rushwaresol">
-  <link rel="icon" href="/logo.svg">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/style.css">
-  <script>if(location.pathname.endsWith('/index.html'))history.replaceState(null,'','/'+location.search+location.hash)</script>
-  <script type="module" src="/app.mjs"></script>
-</head>
-<body>
-<header class="wrap">
-  <a class="logo" href="/"><img src="/logo.svg" alt="" width="36" height="36">Rushware</a>
-  <nav><a href="/#how">How it works</a><a href="/docs/">Docs</a><a class="x" href="https://x.com/rushwaresol" aria-label="Rushware on X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zm-1.2 17.5h1.8L7.1 4.1h-2z"/></svg></a></nav>
-  <div class="wallet">
-    <button id="wallet" aria-haspopup="true" aria-expanded="false">Connect<span>&nbsp;wallet</span></button>
-    <div id="menu" hidden></div>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="card" id="play">
-    <div class="hero">
-      <div>
-        <h1>Pick blocks. Win RUSH.</h1>
-        <p id="round" role="status">Connecting to Sat Rush</p>
-      </div>
-      <div class="pot"><span>Prize pot</span><b id="pot">$50</b></div>
-    </div>
-
-    <div class="tabs" role="group" aria-label="Game">
-      <button data-tab="free" aria-pressed="true">Free tickets</button>
-      <button data-tab="paid" aria-pressed="false">Paid rounds</button>
-    </div>
-
-    <div class="game">
-      <div>
-        <div class="tools"><span><b id="count">7</b> picked</span><button id="shuffle">Shuffle</button><button id="clear">Clear</button></div>
-        <svg id="board" viewBox="-160 -60 520 330" role="group" aria-label="21 blocks"></svg>
-      </div>
-
-      <div class="panel" id="free">
-        <ol class="ladder" id="ladder"></ol>
-        <div class="pips" id="pips" hidden></div>
-        <p class="note" id="note" role="status">Loading the prizes</p>
-        <label class="adult" id="adult-row"><input type="checkbox" id="adult">I’m 18 or over and prize draws are allowed where I live</label>
-        <button class="cta" id="enter" disabled>Loading</button>
-        <p class="small">No stake. You pay only Solana’s network fee. <a href="/docs/#rules">Rules</a></p>
-      </div>
-
-      <div class="panel" id="paid" hidden>
-        <div class="field"><span>Wins in a row</span><div class="tabs" id="wins"></div></div>
-        <div class="field"><span>Stake</span><div class="tabs" id="stake"></div></div>
-        <div class="pays"><span>Would pay</span><b id="pays"></b><small id="odds"></small></div>
-        <button class="cta" disabled>Not open yet</button>
-        <p class="small">Paid rounds need a gambling licence before they can open. This is a preview, and nothing can be staked.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="last" aria-label="Last winning blocks"><b>Last blocks</b><div id="last"></div></section>
-
-  <section id="winners" hidden><h2>Winners</h2><ol class="winners" id="winner-list"></ol></section>
-
-  <section id="how">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><h3>Pick 7 blocks</h3><p>There are 21. One wins each round, about every 65 seconds.</p></li>
-      <li><h3>Enter free</h3><p>Connect a Solana wallet and approve your ticket. You get three a day.</p></li>
-      <li><h3>Hit 3 in a row</h3><p>Your ticket follows the next five rounds and ends at the first miss.</p></li>
-      <li><h3>Get paid in RUSH</h3><p>Three in a row wins $1, four wins $3 and five wins $10.</p></li>
-    </ol>
-  </section>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rushware: free tickets, real RUSH</title>
+<meta name="description" content="Pick 7 blocks, hit 3 live Sat Rush rounds in a row and win RUSH. Free to enter.">
+<link rel="canonical" href="https://rushware.xyz/">
+<meta property="og:title" content="Rushware">
+<meta property="og:description" content="Pick 7 blocks. Hit 3 in a row. Win RUSH, free.">
+<meta property="og:image" content="https://rushware.xyz/share.jpg">
+<meta property="og:url" content="https://rushware.xyz/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@rushwaresol">
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/home.css">
+<script>if(location.pathname.endsWith('/index.html'))history.replaceState(null,'','/'+location.search+location.hash)</script>
+<script type="module" src="/home.js"></script>
+</head><body>
+<header><div class="w"><div class="logo"><img src="/logo.svg" alt="">Rushware</div>
+<a href="#how">How it works</a><a href="#burns">RUSH</a><a href="/docs/">Docs</a><a class="x" href="https://x.com/rushwaresol" aria-label="Rushware on X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zm-1.2 17.5h1.8L7.1 4.1h-2z"/></svg></a><button id="snd" aria-pressed="false" style="margin-left:auto">Sound off</button><div class="wallet"><button id="wallet" aria-haspopup="true" aria-expanded="false">Connect<span>&nbsp;wallet</span></button><div id="menu" hidden></div></div></div></header>
+<main>
+<section class="w stage" id="play">
+<div class="hero"><div><h1 aria-label="Pick blocks. Stack wins."><span>Pick</span> <span style="animation-delay:.08s">blocks.</span> <span style="animation-delay:.2s">Stack</span> <span style="animation-delay:.28s">wins.</span></h1>
+<p class="sub">Free tickets on Sat Rush’s live rounds. Hit 3 in a row and win real RUSH.</p>
+</div><div class="pot"><img src="/logo.svg" alt=""><div><small>Real prize pot</small><div class="num" id="rp">$50</div><small id="rps">Free to enter.</small><button id="seep">See the prizes</button></div></div></div>
+<div class="game"><div><div class="lv" id="lv"><div class="seg" id="md"></div><p id="lvt">Connecting to Sat Rush</p></div><div class="hud"><div><b class="num" id="hk"></b><span>of 21 blocks picked</span></div><div><b class="num" id="hp"></b><span>chance to hit each round</span></div><div><b class="num" id="hx"></b><span>multiplier for each win</span></div></div>
+<div class="dial"><div id="ticks" aria-hidden="true"></div><input id="cntr" type="range" min="1" max="20" aria-label="Number of blocks picked"></div>
+<div class="tools"><button id="shuf">Shuffle</button><button id="flip">Swap picks</button><button id="clr">Clear</button><small>Slide the bar, tap blocks, or drag across them.</small></div>
+<div class="bw" id="bw"><svg id="board" viewBox="-160 -74 520 336" role="group" aria-label="21 blocks"></svg><div id="tip" aria-hidden="true"></div></div></div>
+<div class="panel">
+<div id="pb">
+ <div class="f"><span>Difficulty <b id="cnt"></b></span><div class="seg" id="mode"></div></div>
+ <div class="f"><span>Wins in a row</span><div class="seg" id="wins"></div></div>
+ <div class="f"><span>Stake</span><div class="seg" id="stk"></div></div>
+ <div class="win1"><div><span style="font-size:14px;color:var(--mut)">Would pay</span><div class="num" id="pay"></div></div><p id="odds"></p></div>
+ <button class="cta" id="go" disabled>Not open yet</button><p class="pm">Paid rounds need a gambling licence before they can open. This is a preview, and nothing can be staked.</p>
+ <label class="tog" for="inr"><input type="checkbox" id="inr"><span><b>Pay my winnings in RUSH</b><br>Your payout buys RUSH on the market and it’s yours to keep.</span></label>
+ <label class="tog" for="mine"><input type="checkbox" id="mine"><span><b>Mine on Sat Rush too</b><br>$1 a round on the same blocks. Costs about 11¢.</span></label>
+</div>
+<div id="pz" hidden>
+ <div><h3 style="font-size:26px">Win real RUSH, free</h3><p class="pm" id="pzs"></p></div>
+ <ol class="rung" id="rung"></ol>
+ <p class="note" id="pzn" role="status"></p>
+ <label class="tog" for="adult" id="adl"><input type="checkbox" id="adult"><span><b>I’m 18 or over</b><br>and prize draws are allowed where I live.</span></label>
+ <div id="pzw" style="display:grid;gap:8px"></div>
+ <p class="pm">No stake. You pay only Solana’s network fee, usually well under 1¢. <a href="/docs/#rules" style="color:#b84300;font-weight:600">Full rules</a></p>
+</div>
+</div></div>
+<svg id="climb" role="img" aria-label="Ticket value after each win"></svg>
+</section>
+<div class="w"><div class="tick"><b>Last blocks</b><div id="last"></div></div>
+<div class="wins" id="winl" hidden><b>Prize winners</b><ol id="winr"></ol></div>
+</div>
+<section class="w sect" id="how"><h2>How it works</h2><p style="color:var(--soft);margin-top:10px;font-size:18px">Free tickets are live now. The video also shows stakes, cash outs and the Rush Pot, which are planned for paid rounds.</p>
+<div class="film"><video id="film" muted loop playsinline preload="metadata" poster="poster.jpg" src="rushware-explainer.mp4" aria-label="42-second Rushware explainer"></video><div class="ctl"><button id="fp">Pause</button><button id="fs">Turn sound on</button></div></div>
+<div class="chap" id="chap"></div>
+<div class="steps" id="steps"></div></section>
+<section class="w sect" id="burns"><div class="burn" id="bn"><div style="position:relative"><h2>Paid tickets that buy RUSH</h2><div class="num x" id="b0" style="margin:22px 0 6px"></div><p>of RUSH bought by the average ticket like the one set under Paid rounds. Planned, not live.</p></div>
+<div><div class="pp"><div>Winnings paid in RUSH <span id="b1"></span></div><u id="u1"></u><p>95% of stakes go back to players over time. Paid in RUSH, all of that is a market buy first.</p></div><div class="pp"><div>Rush Pot <span id="b2"></span></div><u id="u2"></u><p>2% of every stake buys RUSH for one jackpot. Each $5 ticket has a 1 in 20,000 chance to take it all, even if the ticket misses.</p></div><div class="pp" style="margin:0"><div>Bought and burned <span id="b3"></span></div><u id="u3"></u><p>1.5% of the stake, plus Sat Rush’s own burn if you mine too.</p></div></div></div></section>
+<section class="w sect" style="padding-bottom:80px"><h2>How much RUSH could it buy?</h2><p style="color:var(--soft);margin-top:10px;font-size:18px">The glass box is what Sat Rush buys back in a month. Turn the dial to see what paid rounds could add.</p>
+<div class="fill"><div><div class="num tot" id="r1"></div><p class="say"><b id="o1"></b> tickets a month buys about <b id="r2"></b> RUSH.</p>
+<div class="tuner"><div class="tape" id="tape" tabindex="0" role="slider" aria-label="Tickets a month"></div><u></u></div>
+<div class="pair"><div><div class="lab"><span>Average ticket</span></div><div class="chips" id="chips"></div></div><div><div class="lab"><span>Winners paid in RUSH</span><b id="o3"></b></div><div class="ten"><div id="ten" aria-hidden="true"></div><input id="c3" type="range" min="0" max="10" aria-label="Winners paid in RUSH, out of 10"></div></div></div>
+<div class="who" id="who"></div></div><canvas id="box" role="img" aria-label="Blocks of RUSH filling a glass box that stands for Sat Rush’s monthly buybacks"></canvas></div>
+<div class="fine"><p>Winners can sell their RUSH, and buys this size would move the price of such a small token.</p><details><summary>How this is worked out</summary><p>Every ticket is Medium with three wins, played to the end. Half of tickets also mine on Sat Rush. RUSH stays at its current price. The box is about $270,000, worked out from DefiLlama’s 30-day holders revenue to 26 December 2026. New RUSH is still minted every round, so burning doesn’t mean supply shrinks or the price rises.</p></details></div>
+</section>
+<footer class="w foot"><a href="/docs/">Docs</a><a href="https://github.com/Sticksimsai/rushware">GitHub</a><a href="https://x.com/rushwaresol">X</a><p>Free prize draw for over-18s. Paid rounds aren’t open. Not affiliated with Sat Rush.</p></footer>
 </main>
-
-<footer class="wrap"><a href="/docs/">Docs</a><a href="https://github.com/Sticksimsai/rushware">GitHub</a><a href="https://x.com/rushwaresol">X</a><p>Free prize draw for over-18s. Not affiliated with Sat Rush.</p></footer>
-</body>
-</html>
+</body></html>
