@@ -3,3 +3,4 @@ __pycache__/
 *.mp4.tmp
 video/*.mp4
 video/*.wav
+__pycache__/

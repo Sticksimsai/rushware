@@ -15,30 +15,30 @@
 <script>if(location.pathname.endsWith('/index.html'))history.replaceState(null,'','/'+location.search+location.hash)</script>
 <script type="module" src="/home.js"></script>
 </head><body>
-<header><div class="w"><div class="logo"><img src="/logo.svg" alt="">Rushware</div>
+<header><div class="w"><div class="logo"><picture><source srcset="/logo.svg" media="(prefers-reduced-motion:reduce)"><img src="/logo.gif" alt=""></picture>Rushware</div>
 <a href="#how">How it works</a><a href="#burns">RUSH</a><a href="/docs/">Docs</a><a class="x" href="https://x.com/rushwaresol" aria-label="Rushware on X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zm-1.2 17.5h1.8L7.1 4.1h-2z"/></svg></a><button id="snd" aria-pressed="false" style="margin-left:auto">Sound off</button><div class="wallet"><button id="wallet" aria-haspopup="true" aria-expanded="false">Connect<span>&nbsp;wallet</span></button><div id="menu" hidden></div></div></div></header>
 <main>
 <section class="w stage" id="play">
 <div class="hero"><div><h1 aria-label="Pick blocks. Stack wins."><span>Pick</span> <span style="animation-delay:.08s">blocks.</span> <span style="animation-delay:.2s">Stack</span> <span style="animation-delay:.28s">wins.</span></h1>
 <p class="sub">Free tickets on Sat Rush’s live rounds. Hit 3 in a row and win real RUSH.</p>
-</div><div class="pot"><img src="/logo.svg" alt=""><div><small>Real prize pot</small><div class="num" id="rp">$50</div><small id="rps">Free to enter.</small><button id="seep">See the prizes</button></div></div></div>
+</div><div class="pot"><picture><source srcset="/logo.svg" media="(prefers-reduced-motion:reduce)"><img src="/logo.gif" alt=""></picture><div><small>Real prize pot</small><div class="num" id="rp">$50</div><small id="rps">Free to enter.</small><button id="seep">See the prizes</button></div></div></div>
 <div class="game"><div><div class="lv" id="lv"><div class="seg" id="md"></div><p id="lvt">Connecting to Sat Rush</p></div><div class="hud"><div><b class="num" id="hk"></b><span>of 21 blocks picked</span></div><div><b class="num" id="hp"></b><span>chance to hit each round</span></div><div><b class="num" id="hx"></b><span>multiplier for each win</span></div></div>
 <div class="dial"><div id="ticks" aria-hidden="true"></div><input id="cntr" type="range" min="1" max="20" aria-label="Number of blocks picked"></div>
 <div class="tools"><button id="shuf">Shuffle</button><button id="flip">Swap picks</button><button id="clr">Clear</button><small>Slide the bar, tap blocks, or drag across them.</small></div>
 <div class="bw" id="bw"><svg id="board" viewBox="-160 -74 520 336" role="group" aria-label="21 blocks"></svg><div id="tip" aria-hidden="true"></div></div></div>
 <div class="panel">
 <div id="pb">
+ <div><h3 style="font-size:26px">Token rounds</h3><p class="pm" id="tks"></p></div>
  <div class="f"><span>Difficulty <b id="cnt"></b></span><div class="seg" id="mode"></div></div>
  <div class="f"><span>Wins in a row</span><div class="seg" id="wins"></div></div>
- <div class="f"><span>Stake</span><div class="seg" id="stk"></div></div>
- <div class="win1"><div><span style="font-size:14px;color:var(--mut)">Would pay</span><div class="num" id="pay"></div></div><p id="odds"></p></div>
- <button class="cta" id="go" disabled>Not open yet</button><p class="pm">Paid rounds need a gambling licence before they can open. This is a preview, and nothing can be staked.</p>
- <label class="tog" for="inr"><input type="checkbox" id="inr"><span><b>Pay my winnings in RUSH</b><br>Your payout buys RUSH on the market and it’s yours to keep.</span></label>
- <label class="tog" for="mine"><input type="checkbox" id="mine"><span><b>Mine on Sat Rush too</b><br>$1 a round on the same blocks. Costs about 11¢.</span></label>
+ <div class="win1"><div><span style="font-size:14px;color:var(--mut)" id="payl">You could win</span><div class="num" id="pay"></div></div><p id="odds"></p></div>
 </div>
 <div id="pz" hidden>
  <div><h3 style="font-size:26px">Win real RUSH, free</h3><p class="pm" id="pzs"></p></div>
  <ol class="rung" id="rung"></ol>
+</div>
+<div id="tk">
+ <div class="pips" id="pips" hidden></div>
  <p class="note" id="pzn" role="status"></p>
  <label class="tog" for="adult" id="adl"><input type="checkbox" id="adult"><span><b>I’m 18 or over</b><br>and prize draws are allowed where I live.</span></label>
  <div id="pzw" style="display:grid;gap:8px"></div>
@@ -50,19 +50,19 @@
 <div class="w"><div class="tick"><b>Last blocks</b><div id="last"></div></div>
 <div class="wins" id="winl" hidden><b>Prize winners</b><ol id="winr"></ol></div>
 </div>
-<section class="w sect" id="how"><h2>How it works</h2><p style="color:var(--soft);margin-top:10px;font-size:18px">Free tickets are live now. The video also shows stakes, cash outs and the Rush Pot, which are planned for paid rounds.</p>
+<section class="w sect" id="how"><h2>How it works</h2><p style="color:var(--soft);margin-top:10px;font-size:18px">Free tickets are open. Token rounds work the same way, with prizes set by the coin’s trading fees.</p>
 <div class="film"><video id="film" muted loop playsinline preload="metadata" poster="poster.jpg" src="rushware-explainer.mp4" aria-label="42-second Rushware explainer"></video><div class="ctl"><button id="fp">Pause</button><button id="fs">Turn sound on</button></div></div>
 <div class="chap" id="chap"></div>
 <div class="steps" id="steps"></div></section>
-<section class="w sect" id="burns"><div class="burn" id="bn"><div style="position:relative"><h2>Paid tickets that buy RUSH</h2><div class="num x" id="b0" style="margin:22px 0 6px"></div><p>of RUSH bought by the average ticket like the one set under Paid rounds. Planned, not live.</p></div>
-<div><div class="pp"><div>Winnings paid in RUSH <span id="b1"></span></div><u id="u1"></u><p>95% of stakes go back to players over time. Paid in RUSH, all of that is a market buy first.</p></div><div class="pp"><div>Rush Pot <span id="b2"></span></div><u id="u2"></u><p>2% of every stake buys RUSH for one jackpot. Each $5 ticket has a 1 in 20,000 chance to take it all, even if the ticket misses.</p></div><div class="pp" style="margin:0"><div>Bought and burned <span id="b3"></span></div><u id="u3"></u><p>1.5% of the stake, plus Sat Rush’s own burn if you mine too.</p></div></div></div></section>
-<section class="w sect" style="padding-bottom:80px"><h2>How much RUSH could it buy?</h2><p style="color:var(--soft);margin-top:10px;font-size:18px">The glass box is what Sat Rush buys back in a month. Turn the dial to see what paid rounds could add.</p>
-<div class="fill"><div><div class="num tot" id="r1"></div><p class="say"><b id="o1"></b> tickets a month buys about <b id="r2"></b> RUSH.</p>
-<div class="tuner"><div class="tape" id="tape" tabindex="0" role="slider" aria-label="Tickets a month"></div><u></u></div>
-<div class="pair"><div><div class="lab"><span>Average ticket</span></div><div class="chips" id="chips"></div></div><div><div class="lab"><span>Winners paid in RUSH</span><b id="o3"></b></div><div class="ten"><div id="ten" aria-hidden="true"></div><input id="c3" type="range" min="0" max="10" aria-label="Winners paid in RUSH, out of 10"></div></div></div>
+<section class="w sect" id="burns"><div class="burn" id="bn"><div style="position:relative"><h2>Coin fees that pay in RUSH</h2><div class="num x" style="margin:22px 0 6px">20%</div><p>of the token pot can be won every day, paid in RUSH.</p></div>
+<div><div class="pp"><div>Up for grabs each day <span>20%</span></div><u style="width:100%"></u><p>Prizes are set once a day from what the coin’s fees have put in the pot. A bigger pot means bigger wins.</p></div><div class="pp"><div>Most one ticket can win <span>10%</span></div><u style="width:50%"></u><p>One lucky ticket can take half the day’s prizes, so there’s something left for everyone else.</p></div><div class="pp" style="margin:0"><div>What you stake <span>$0</span></div><u style="width:1.5%"></u><p>You never need to buy or hold the coin to play.</p></div></div></div></section>
+<section class="w sect" style="padding-bottom:80px"><h2>How much RUSH could it pay out?</h2><p style="color:var(--soft);margin-top:10px;font-size:18px">The glass box is what Sat Rush buys back in a month. Turn the dial to see what the coin’s trading fees could pay out in Token rounds. It’s an example, not a forecast.</p>
+<div class="fill"><div><div class="num tot" id="r1"></div><p class="say"><b id="o1"></b> of coin trading a month pays out about <b id="r2"></b> RUSH.</p>
+<div class="tuner"><div class="tape" id="tape" tabindex="0" role="slider" aria-label="Coin trading a month"></div><u></u></div>
+<div class="pair"><div><div class="lab"><span>Creator fee</span></div><div class="chips" id="chips"></div></div><div><div class="lab"><span>Fees put in the pot</span><b id="o3"></b></div><div class="ten"><div id="ten" aria-hidden="true"></div><input id="c3" type="range" min="0" max="10" aria-label="Share of fees put in the pot, out of 10"></div></div></div>
 <div class="who" id="who"></div></div><canvas id="box" role="img" aria-label="Blocks of RUSH filling a glass box that stands for Sat Rush’s monthly buybacks"></canvas></div>
-<div class="fine"><p>Winners can sell their RUSH, and buys this size would move the price of such a small token.</p><details><summary>How this is worked out</summary><p>Every ticket is Medium with three wins, played to the end. Half of tickets also mine on Sat Rush. RUSH stays at its current price. The box is about $270,000, worked out from DefiLlama’s 30-day holders revenue to 26 December 2026. New RUSH is still minted every round, so burning doesn’t mean supply shrinks or the price rises.</p></details></div>
+<div class="fine"><p>Winners can sell their RUSH, and amounts this size would move the price of such a small token.</p><details><summary>How this is worked out</summary><p>Trading volume times the creator fee, times the share of fees put in the token pot. The fee depends on where the coin launches. RUSH stays at its current price. The box is about $270,000, worked out from DefiLlama’s 30-day holders revenue to 26 December 2026.</p></details></div>
 </section>
-<footer class="w foot"><a href="/docs/">Docs</a><a href="https://github.com/Sticksimsai/rushware">GitHub</a><a href="https://x.com/rushwaresol">X</a><p>Free prize draw for over-18s. Paid rounds aren’t open. Not affiliated with Sat Rush.</p></footer>
+<footer class="w foot"><a href="/docs/">Docs</a><a href="https://github.com/Sticksimsai/rushware">GitHub</a><a href="https://x.com/rushwaresol">X</a><p>Free prize draws for over-18s. Nothing can be staked. Not affiliated with Sat Rush.</p></footer>
 </main>
 </body></html>

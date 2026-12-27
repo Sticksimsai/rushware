@@ -100,3 +100,4 @@ h1{font-size:clamp(38px,4.3vw,56px)}h1 span{display:inline-block;animation:rise 
 #menu button,#menu a{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 12px;border-radius:12px;background:none;text-align:left;text-decoration:none;font-weight:600}#menu button:hover,#menu a:hover{background:#2b2b28}#menu img{width:26px;height:26px;border-radius:7px}#menu p{padding:10px 12px;color:var(--soft);font-size:14px}
 header nav{display:flex}header .x{display:grid;place-items:center;min-width:28px}#wallet{padding:0 18px}
 @media(max-width:640px){#snd{display:none}#wallet{margin-left:auto}#wallet span{display:none}.wallet{margin-left:auto}header .x{display:grid}}
+.logo img{width:46px;height:46px;margin:-5px;display:block;image-rendering:pixelated}.logo{gap:8px}.pot picture{flex:none}.pot img{width:104px;margin:-8px;display:block;image-rendering:pixelated;animation:none}#tk{margin-top:18px}

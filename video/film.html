@@ -22,7 +22,7 @@ function board(X,Y,A,f){const H=A*.52,D=A*.64,q=.93;for(const k of ORD){const o=
 const px=(k,X,Y,A)=>{const [u,v]=at(k);return[X+u*A,Y+v*A*.52]};
 function burst(t,a,X,Y,n,sd,R=520){const p=(t-a)/1.5;if(p<=0||p>=1)return;for(let i=0;i<n;i++){const g=rn(sd+i)*6.28,d=R*(.3+rn(sd+i+50)*.7)*out(p),z=(8+rn(sd+i+99)*20)*(1-p*.6);x.globalAlpha=1-p**3;x.fillStyle=['#ff6a13','#ffc75e','#19c9b8','#ffe23d','#ff2f3d',INK][i%6];x.fillRect(X+Math.cos(g)*d,Y+Math.sin(g)*d*.8+p*p*340-90*out(p),z,z)}x.globalAlpha=1}
 function cursor(t,pts){let i=0;while(i<pts.length-1&&t>=pts[i+1][0])i++;const [a,X,Y]=pts[i],n=pts[i+1];if(t<pts[0][0]||(!n&&t>a+.7))return;let u=X,v=Y;if(n){const p=io(s(t,Math.max(a+.12,n[0]-.38),Math.min(.38,n[0]-a-.12)));u=mix(X,n[1],p);v=mix(Y,n[2],p)}const near=Math.min(...pts.map(q=>Math.abs(t-q[0]))),k=near<.12?.85:1;x.save();x.translate(u,v);x.scale(2.6*k,2.6*k);x.beginPath();[[0,0],[0,22],[5.5,17],[9.5,26],[13.5,24],[9.6,15.6],[17,15]].forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fillStyle=INK;x.fill();x.strokeStyle='#fff';x.lineWidth=1.8;x.lineJoin='round';x.stroke();x.restore()}
-const PK=[2,3,6,8,11,12,13,16,18,21],TAP=PK.map((k,i)=>[8.5+i*.27,k]),V=[4.75,9.97,20.94,43.98];
+const PK=[2,3,6,8,11,12,13,16,18,21],TAP=PK.map((k,i)=>[8.5+i*.27,k]),V=['Free','x2.1','x4.4','x9.3'];
 const DR=[[5.0,14,.95],[13.9,12,1.0],[16.4,3,1.0],[21.2,16,1.3]]; // draw start, winner, spin time
 const usd=n=>'$'+n.toFixed(2);
 function roam(t){for(const [a,,d] of DR){if(t>=a&&t<a+d){const i=Math.floor(13*(1-(1-(t-a)/d)**1.7));return 1+Math.floor(rn(i*7+a*13)*21)}}return 0}
@@ -33,7 +33,7 @@ function theBoard(t){const [X,Y,A]=geo(t),r=roam(t);board(X,Y,A,k=>{const [u,v]=
 function climb(t){const a=s(t,12.9,.7);if(a<=0)return;const X0=1010,Y0=760,w=780,xs=i=>X0+w*i/3,ys=i=>Y0-330*(i/3)**1.35;const hits=[13.9+1,16.4+1,21.2+1.3];x.globalAlpha=a;x.fillStyle='#d3d3ca';x.fillRect(X0-30,Y0+44,w+60,3);
  const pt=v=>{const i=Math.min(2,Math.floor(v)),f=v-i,m=f*f*(3-2*f);return[xs(v),mix(ys(i),ys(i+1),m)]};x.lineCap='round';x.setLineDash([3,17]);x.lineWidth=5;x.strokeStyle='#b4b4ab';x.beginPath();for(let v=0;v<=3.001;v+=.05){const p=pt(Math.min(3,v));v?x.lineTo(...p):x.moveTo(...p)}x.stroke();x.setLineDash([]);
  let v=0;hits.forEach(h=>v+=io(s(t,h,.7)));if(v>0){x.beginPath();for(let q=0;q<v;q+=.03)x.lineTo(...pt(q));x.lineTo(...pt(v));x.lineWidth=12;x.strokeStyle=HOT;x.stroke();x.lineTo(xs(v),Y0+44);x.lineTo(xs(0),Y0+44);x.closePath();x.fillStyle='rgba(255,106,19,.14)';x.fill()}
- for(let i=0;i<4;i++){const on=v>=i-.02&&(i||t>13.2),z=i&&on?1+.5*Math.sin(Math.PI*s(t,hits[i-1]+.6,.4)):1;x.beginPath();x.arc(xs(i),ys(i),14*z,0,7);x.fillStyle=on?HOT:BONE;x.fill();x.lineWidth=5;x.strokeStyle=INK;x.stroke();txt(usd(V[i]),xs(i),ys(i)-36,38*(on?z:1),on?INK:'#8d8d85','center',700,a);txt(i?i+(i>1?' wins':' win'):'Start',xs(i),Y0+94,28,MUT,'center',500,a);x.globalAlpha=a}x.globalAlpha=1}
+ for(let i=0;i<4;i++){const on=v>=i-.02&&(i||t>13.2),z=i&&on?1+.5*Math.sin(Math.PI*s(t,hits[i-1]+.6,.4)):1;x.beginPath();x.arc(xs(i),ys(i),14*z,0,7);x.fillStyle=on?HOT:BONE;x.fill();x.lineWidth=5;x.strokeStyle=INK;x.stroke();txt(V[i],xs(i),ys(i)-36,38*(on?z:1),on?INK:'#8d8d85','center',700,a);txt(i?i+(i>1?' wins':' win'):'Start',xs(i),Y0+94,28,MUT,'center',500,a);x.globalAlpha=a}x.globalAlpha=1}
 function pill(X,Y,w,h,t,bg,c,z=1,al=1,fs=38){x.save();x.globalAlpha=al;x.translate(X+w/2,Y+h/2);x.scale(z,z);rr(-w/2,-h/2,w,h,h*.32,bg);txt(t,0,fs*.35,fs,c,'center',700,al);x.restore()}
 function frame(t){x.fillStyle='#000';x.fillRect(0,0,W,HH);
  if(t<3.9){const m=io(s(t,1.55,.6)),u=mix(22,13,m),X=mix(960-13*22,500,m),Y=540-12.5*u;x.save();const g=x.createRadialGradient(X+13*u,540,0,X+13*u,540,560);g.addColorStop(0,`rgba(255,106,19,${.26*s(t,.8,.5)})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,HH);x.restore();logo(X,Y,u,t,.05);line(t,'Rushware',880,592,152,1.75,9,BONE)}
@@ -44,21 +44,21 @@ function frame(t){x.fillStyle='#000';x.fillRect(0,0,W,HH);
   if(t>8.3&&t<12.7){const a=out(s(t,8.3,.4))*(1-io(s(t,12.4,.3)));x.globalAlpha=a;rr(1370,262,440,250,40,'#fff',1);x.globalAlpha=1;txt('Blocks picked',1416,330,30,MUT,'left',500,a);txt(n+' of 21',1416,410,78,INK,'left',700,a);txt(n?`${Math.round(n/21*100)}% chance each round`:'',1416,470,30,'#b84300','left',600,a)}
   cursor(t,[[8.1,1500,560],...TAP.map(([a,k])=>{const [u,v]=px(k,X,Y,A);return[a,u-4,v]}),[11.9,1560,900]]);
   line(t,'Hit in a row. It multiplies.',110,180,88,12.75,17.6);
-  if(t>13&&t<25)txt('$5 ticket',110,248,40,MUT,'left',500,s(t,13.1,.4)*(1-s(t,17.6,.3)));
-  line(t,'Cash out, or ride?',110,180,88,17.95,22.6);
-  if(t>18.2&&t<23){const a=out(s(t,18.2,.4))*(1-io(s(t,22.3,.3))),r=t>20.7;x.globalAlpha=a;pill(1010,880,370,96,'Cash out $20.94',r?'#dcdcd3':HOT,r?'#8d8d85':'#1c0a00',r?1:1+.025*Math.sin(t*7),a);pill(1405,880,385,96,r?'Riding…':'Ride for $43.98',INK,'#fff',r?1.04:1,a);x.globalAlpha=1;txt('One miss ends the ticket and the stake is gone.',110,248,40,MUT,'left',500,s(t,18.5,.4)*(1-s(t,22.6,.2)));cursor(t,[[18.9,1180,930],[20.7,1590,935]])}
+  if(t>13&&t<25)txt('Free ticket',110,248,40,MUT,'left',500,s(t,13.1,.4)*(1-s(t,17.6,.3)));
+  line(t,'No stake. Nothing to lose.',110,180,88,17.95,22.6);
+  if(t>18.2&&t<23){const a=out(s(t,18.2,.4))*(1-io(s(t,22.3,.3))),r=t>20.7;x.globalAlpha=a;pill(1010,880,370,96,'$0 to play',HOT,'#1c0a00',1+.02*Math.sin(t*5),a);pill(1405,880,385,96,'3 tickets a day',INK,'#fff',1,a);x.globalAlpha=1;txt('One miss ends the ticket. You pay only Solana’s tiny network fee.',110,248,40,MUT,'left',500,s(t,18.5,.4)*(1-s(t,22.6,.2)));}
   line(t,'Three in a row.',110,180,88,22.75,99)}
  wipe(t,24.9,HOT);
- if(t>=25.3&&t<31.6){const D='#1c0a00';const p=io(s(t,27.0,.7)),z=1+.08*Math.sin(Math.PI*s(t,27.5,.4)),a=out(s(t,26,.5));x.save();x.translate(960,560);x.scale(a*z,a*z*Math.max(.02,Math.abs(1-2*p)));rr(-520,-190,1040,380,64,p<.5?BONE:'#120a05');txt(p<.5?'$43.98':'0.58 RUSH',0,68,190,p<.5?INK:'#ffc75e','center');x.restore();
+ if(t>=25.3&&t<31.6){const D='#1c0a00';const p=io(s(t,27.0,.7)),z=1+.08*Math.sin(Math.PI*s(t,27.5,.4)),a=out(s(t,26,.5));x.save();x.translate(960,560);x.scale(a*z,a*z*Math.max(.02,Math.abs(1-2*p)));rr(-520,-190,1040,380,64,p<.5?BONE:'#120a05');txt(p<.5?'$10':'0.13 RUSH',0,68,190,p<.5?INK:'#ffc75e','center');x.restore();
   for(let i=0;i<34;i++){const q=(t-27.6-rn(i)*1.6)/1.5;if(q>0&&q<1){x.globalAlpha=1-q;x.fillStyle=['#120a05','#ffc75e',BONE][i%3];const g=20+rn(i+5)*20;x.fillRect(460+rn(i+40)*1000,370-q*420,g,g)}}x.globalAlpha=1;line(t,'Get paid in RUSH.',960,210,110,25.6,31,D,'center');
-  txt('Your payout buys RUSH on the market first.',960,880,50,D,'center',600,s(t,28,.4));txt('RUSH at $76 for this example',960,950,30,D,'center',500,s(t,28.3,.4)*.8)}
+  txt('Prizes are sent straight to your wallet.',960,880,50,D,'center',600,s(t,28,.4));txt('RUSH at $76 for this example',960,950,30,D,'center',500,s(t,28.3,.4)*.8)}
  wipe(t,31.1,'#000');
  if(t>=31.5&&t<37.7){const g=x.createRadialGradient(480,560,0,480,560,620);g.addColorStop(0,'rgba(255,106,19,.3)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.globalAlpha=s(t,31.8,.6);x.fillRect(0,0,W,HH);x.globalAlpha=1;
   for(let i=0;i<40;i++){const q=(t-32.7-i*.075)/.8;if(q>0&&q<1){const e=io(q),sx=1950,sy=150+rn(i)*800;x.fillStyle=i%2?'#ffc75e':HOT;const r=16+rn(i+9)*14;x.fillRect(mix(sx,480,e),mix(sy,520,e)-Math.sin(q*3.14)*120,r*(1-e*.4),r*(1-e*.4))}}
   const b=1+.05*Math.max(0,Math.sin((t-32)*6.283))*(t>32.6);x.save();x.translate(480,560);x.scale(b,b);logo(-260,-250,20,t,31.6);x.restore();
-  line(t,'Every ticket feeds',860,330,92,32,37.2,BONE);line(t,'the Rush Pot.',860,430,92,32.2,37.2,BONE);
-  const v=26.4*out(s(t,32.7,2.6));txt(v.toFixed(2)+' RUSH',856,630,140,'#ffb347','left',700,s(t,32.6,.3));txt('One ticket takes it all. Even a losing one.',860,730,44,'#c9c9c1','left',500,s(t,34.6,.4));txt('A $5 ticket has a 1 in 20,000 chance.',860,794,36,'#8f8f87','left',500,s(t,35,.4))}
+  line(t,'Coin trading fees',860,330,92,32,37.2,BONE);line(t,'fill the pot.',860,430,92,32.2,37.2,BONE);
+  const v=20*out(s(t,32.7,2.6));txt(Math.round(v)+'% a day',856,630,140,'#ffb347','left',700,s(t,32.6,.3));txt('can be won in Token rounds, paid in RUSH.',860,730,44,'#c9c9c1','left',500,s(t,34.6,.4));txt('You never need to hold the coin.',860,794,36,'#8f8f87','left',500,s(t,35,.4))}
  wipe(t,37.1,BONE);
- if(t>=37.5){logo(960-13*13,190,13,t,37.6);line(t,'Pick blocks. Stack wins.',960,710,124,38.3,99,INK,'center');txt('Rushware',960,820,56,'#b84300','center',700,s(t,39,.4));txt('Concept demo with simulated play. Not affiliated with Sat Rush.',960,985,30,MUT,'center',500,s(t,39.4,.4));burst(t,38.35,960,350,70,500,900)}
+ if(t>=37.5){logo(960-13*13,190,13,t,37.6);line(t,'Pick blocks. Stack wins.',960,710,124,38.3,99,INK,'center');txt('Rushware',960,820,56,'#b84300','center',700,s(t,39,.4));txt('Free prize draws for over-18s. Not affiliated with Sat Rush.',960,985,30,MUT,'center',500,s(t,39.4,.4));burst(t,38.35,960,350,70,500,900)}
 }
 </script></body>

@@ -28,3 +28,9 @@ The site only accepts tickets while `results.json` is under 6 hours old and show
 `pot` is the total ever put up for prizes, not what is left. When you top up by $25, raise it by 25. `day` is the most that can be won per UTC day. If you change prizes, update the text in `index.html` and `docs/index.html` too.
 
 `/check.html` on the site runs a ticket through Solana's simulator without sending it.
+
+## Token rounds
+
+Free-to-enter rounds whose prizes come from the coin's trading fees. To open them, set `token` in `public/prizes.json`: `wallet` is where the fees are held (it can be the pot wallet, in which case the free pot's money is kept separate), and `open` is `true`. They open once the pot has $25. Each UTC day a fifth of the pot can be won; the formula is in `public/rules.mjs`.
+
+`brand/animate.py` draws the animated logo and `brand/banners.py` the X banners.
