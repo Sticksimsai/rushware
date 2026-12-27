@@ -83,7 +83,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){
 let stopEvents=()=>{};
 function signOut(){stopEvents();stopEvents=()=>{};Z.w=Z.acc=Z.st=null;store.set('rushware-wallet',null);redraw()}
 async function check(){if(!Z.acc||!Z.d)return;const a=Z.acc.address;try{const s=await Z.m.standing(a,Z.d.cfg);if(Z.acc?.address===a)Z.st=s}catch{if(Z.acc?.address===a){Z.msg='Couldn’t check your wallet. Trying again.';setTimeout(check,5000)}redraw();return}if(!Z.run)Z.msg='';redraw()}
-async function signIn(w,silent){try{Z.acc=await Z.m.connect(w,silent);Z.w=w;Z.st=null;Z.msg='';store.set('rushware-wallet',w.name);
+async function signIn(w,silent){try{Z.acc=await Z.m.connect(w,silent);Z.w=w;Z.st=null;if(!Z.run)Z.msg='';store.set('rushware-wallet',w.name);
     stopEvents=w.features['standard:events']?.on('change',({accounts})=>{if(!accounts||Z.busy)return;const a=accounts[0];if(!a)signOut();else if(a.address!==Z.acc?.address){Z.acc=a;Z.st=null;redraw();check()}})||(()=>{});redraw();check()}
   catch(e){if(!silent){Z.msg=/reject|denied|cancel/i.test(e?.message||'')?'Wallet connection cancelled.':'Couldn’t connect that wallet.';redraw()}}}
 $('menu').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const w=Z.m.wallets[+b.dataset.w];menu(false);$('wallet').focus();
