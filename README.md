@@ -31,6 +31,6 @@ The site only accepts tickets while `results.json` is under 6 hours old and show
 
 ## Token rounds
 
-Free-to-enter rounds whose prizes come from the coin's trading fees. To open them, set `token` in `public/prizes.json`: `wallet` is where the fees are held (it can be the pot wallet, in which case the free pot's money is kept separate), and `open` is `true`. They open once the pot has $25. Each UTC day a fifth of the pot can be won; the formula is in `public/rules.mjs`.
+Free-to-enter rounds with prizes set by what is in the token pot. $WARE was launched on Rushpad, whose own wallet receives the creator fees, so the pot has to be funded another way. To open them, set `token` in `public/prizes.json`: `wallet` is where the fees are held (it can be the pot wallet, in which case the free pot's money is kept separate), and `open` is `true`. They open once the pot has $25. Each UTC day a fifth of the pot can be won; the formula is in `public/rules.mjs`.
 
 `brand/animate.py` draws the animated logo and `brand/banners.py` the X banners.

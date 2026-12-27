@@ -21,6 +21,6 @@ a.r(X0+4*6*C+3,ey,None);                                 # miner on top of the E
 for (i,j),c in A.pick(34).items():a.put(X0+4*6*C+3+10+i,ey-6+j,c)
 a.r(134,GY2,-75);a.r(112,GY2,-75,1);a.streaks(112,GY2,1,20)
 F=a.big();line(F,9,'is live.',104,650,210,0)
-line(F,9,'Fees fill the prize pot.',1816,632,54,0,99,GOLD[1],'r','SemiBold')
+line(F,9,'The Rushware coin.',1816,632,54,0,99,GOLD[1],'r','SemiBold')
 line(F,9,'rushware.xyz',104,960,54,0,99,GOLD[2],'l','SemiBold');line(F,9,'You never need the coin to play. 18+',1816,966,40,0,99,(185,170,160),'r','SemiBold')
 Image.fromarray(cv2.resize(F,(1600,900),interpolation=cv2.INTER_AREA)).save('../../brand/post-5-ware-live.png')

@@ -56,7 +56,7 @@ function frame(t){x.fillStyle='#000';x.fillRect(0,0,W,HH);
  if(t>=31.5&&t<37.7){const g=x.createRadialGradient(480,560,0,480,560,620);g.addColorStop(0,'rgba(255,106,19,.3)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.globalAlpha=s(t,31.8,.6);x.fillRect(0,0,W,HH);x.globalAlpha=1;
   for(let i=0;i<40;i++){const q=(t-32.7-i*.075)/.8;if(q>0&&q<1){const e=io(q),sx=1950,sy=150+rn(i)*800;x.fillStyle=i%2?'#ffc75e':HOT;const r=16+rn(i+9)*14;x.fillRect(mix(sx,480,e),mix(sy,520,e)-Math.sin(q*3.14)*120,r*(1-e*.4),r*(1-e*.4))}}
   const b=1+.05*Math.max(0,Math.sin((t-32)*6.283))*(t>32.6);x.save();x.translate(480,560);x.scale(b,b);logo(-260,-250,20,t,31.6);x.restore();
-  line(t,'Coin trading fees',860,330,92,32,37.2,BONE);line(t,'fill the pot.',860,430,92,32.2,37.2,BONE);
+  line(t,'Token rounds',860,330,92,32,37.2,BONE);line(t,'share one pot.',860,430,92,32.2,37.2,BONE);
   const v=20*out(s(t,32.7,2.6));txt(Math.round(v)+'% a day',856,630,140,'#ffb347','left',700,s(t,32.6,.3));txt('can be won in Token rounds, paid in RUSH.',860,730,44,'#c9c9c1','left',500,s(t,34.6,.4));txt('You never need to hold the coin.',860,794,36,'#8f8f87','left',500,s(t,35,.4))}
  wipe(t,37.1,BONE);
  if(t>=37.5){logo(960-13*13,190,13,t,37.6);line(t,'Pick blocks. Stack wins.',960,710,124,38.3,99,INK,'center');txt('Rushware',960,820,56,'#b84300','center',700,s(t,39,.4));txt('Free prize draws for over-18s. Not affiliated with Sat Rush.',960,985,30,MUT,'center',500,s(t,39.4,.4));burst(t,38.35,960,350,70,500,900)}

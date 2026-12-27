@@ -164,7 +164,7 @@ def scene(t):
             if 0<=d<1:a.coin(27+(i*17)%30,-5+d*d*25,t*9+i,3)
         fr=A.frame(100+int((t*8)%8));p=np.asarray(fr);b=1 if int((t-18.9)*8)%2==0 and t>18.9 else 0
         m=~((p[...,0]==255)&(p[...,1]==0)&(p[...,2]==255));y0,x0=GY-57-b,8;s=a.a[y0:y0+64,x0:x0+64][:min(64,90-y0)];mm=m[:s.shape[0]];s[mm]=p[:s.shape[0]][mm]
-        F=a.big();line(F,t,'Token rounds next.',850,250,112,18.05,20.8);line(F,t,'Coin trading fees fill the pot.',854,400,54,18.5,20.8,GOLD[2],'l','SemiBold');line(F,t,'You never need the coin to play.',854,476,54,19,20.8,hx('#a3a39c'),'l','SemiBold');return F
+        F=a.big();line(F,t,'Token rounds next.',850,250,112,18.05,20.8);line(F,t,'One pot. New prizes every day.',854,400,54,18.5,20.8,GOLD[2],'l','SemiBold');line(F,t,'You never need the coin to play.',854,476,54,19,20.8,hx('#a3a39c'),'l','SemiBold');return F
     a=Art();F=a.big();fr=min(124,52+int((t-21)*25)) # the logo mines itself
     p=np.asarray(A.frame(fr)).copy();m=(p[...,0]==255)&(p[...,1]==0)&(p[...,2]==255);p[m]=BG;s=10;q=cv2.resize(p,(640,640),interpolation=cv2.INTER_NEAREST);F[20:660,640:1280]=q
     line(F,t,'Rushware',960,640,210,22.45,99,BONE,'c');line(F,t,'rushware.xyz',960,880,64,22.9,99,HOT,'c','SemiBold');im,w=word('Free prize draws for over-18s. Not affiliated with Sat Rush.',30,(150,146,138),'SemiBold');blit(F,im,960-w/2,1000,cl((t-23.3)/.4));return F
