@@ -206,12 +206,12 @@ const learn=(id,t)=>{if(Number.isInteger(id)&&Number.isInteger(t)&&t>=0&&t<B&&!L
 async function poll(){let gap=5000;try{const g0=L.id||0,ids=g0?[g0,g0+1,g0-1,g0-2]:[],q=await accts([BOARD,...await Promise.all(ids.map(roundPda))]),t=performance.now(),b=q.v[0];if(!b||b.byteLength<136)throw Error('board');
   const st=u64(b,16),en=u64(b,24),had=new Set(L.won.keys());L.id=b.getUint32(32,true);
   if(L.s0&&t-L.t0>15e3){const m=(t-L.t0)/(q.slot-L.s0);if(m>120&&m<900)L.ms=.6*L.ms+.4*m;L.s0=q.slot;L.t0=t}else if(!L.s0){L.s0=q.slot;L.t0=t}
-  L.pend=!en||en>q.slot+1e5||st>q.slot+1e5;L.dur=b.getUint32(36,true)*L.ms;L.end=L.pend?0:t+(en-q.slot)*L.ms;L.ok=t;L.fail=0;
+  L.pend=!en||en>q.slot+1e5||st>q.slot+1e5;L.dur=b.getUint32(36,true)*L.ms;L.end=L.pend?0:t+(en-q.slot)*L.ms;const first=!L.ok;L.ok=t;L.fail=0;
   readRounds(ids,q.v.slice(1));const a=q.v[1+ids.indexOf(L.id)];if(ids.includes(L.id)&&a&&a.byteLength>=404){L.miners=a.getUint32(24,true);L.vol=u64(a,72)/1e6;L.tiles=Array.from({length:B},(_,i)=>[u64(a,144+i*8)/1e6,a.getUint32(320+i*4,true)])}else if(L.id!==g0){L.miners=0;L.vol=0;L.tiles=null;gap=700}
   if(!L.old){L.old=1;try{await rounds(Array.from({length:30},(_,i)=>L.id-1-i))}catch{L.old=0}}else if(L.id-1>g0+1)await rounds([1,2,3,4,5].map(i=>L.id-i));
   let nw=0;if(g0)for(const k of L.won.keys())if(!had.has(k))nw=Math.max(nw,k);if(nw<L.id-3)nw=0;
   if(isL()&&!(S.phase==='live'&&L.won.has(want()))){strip();if(S.phase==='build'&&nw){const w=L.won.get(nw);S.win=w;ui();ripple(w,8);setTimeout(()=>{if(S.phase==='build'&&S.win===w){S.win=0;board()}},3500)}else $('last').innerHTML=S.last.map(x=>`<i>${x}</i>`).join('')}
-  if(L.dead)L.dead=false;if(L.auto&&S.phase!=='live'){L.auto=false;S.mode='live';build();strip();ui()}if(L.pend||lms()<2500)gap=Math.min(gap,1500)}
+  if(L.dead)L.dead=false;if(first&&S.phase!=='live')ui();if(L.auto&&S.phase!=='live'){L.auto=false;S.mode='live';build();strip();ui()}if(L.pend||lms()<2500)gap=Math.min(gap,1500)}
  catch{L.fail++;gap=Math.min(3e4,3000*L.fail);if(!L.ok&&L.fail>=2&&S.phase!=='live'&&!L.dead){L.dead=true;if(isL()){L.auto=true;S.mode='practice';ui()}}}
  modes();setTimeout(poll,document.hidden&&S.phase!=='live'?3e4:gap)}
 let back=0,tries=0;async function lookBack(e){if(back)return;back=1;try{await rounds([e,e+1,e+2,e+3,e+4]);if(L.won.has(e))tries=0;else if(++tries>4&&S.phase==='live'&&want()===e){tries=0;roam=0;end(S.hits?val(S.hits):S.stake);ui();$('resn').textContent=`Round ${e.toLocaleString('en-GB')} is no longer readable on Solana, so your ticket was paid out at its last value.`}}catch{}setTimeout(()=>back=0,2500)}
