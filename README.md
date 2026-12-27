@@ -2,7 +2,7 @@
 
 A win-streak parlay on a board of 21 blocks, designed to sit on top of [Sat Rush](https://satrush.io/). Pick blocks, hit in a row, cash out before any draw.
 
-**This is a demo.** It uses fake money and random draws made in the browser. No wallet, Solana program or Sat Rush round is connected, and it isn't affiliated with Sat Rush.
+**This is a demo.** It uses play money, so nothing can be won or lost. Live mode follows Sat Rush's real rounds through its public API (`api.satrush.io`); fast practice uses random draws in the browser. No wallet or Solana program is connected, and it isn't affiliated with Sat Rush.
 
 ## Layout
 
