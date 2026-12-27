@@ -1,0 +1,38 @@
+name: Settle prize tickets
+# Works out which free tickets won and saves the list to the "data" branch.
+# Holds no wallet keys and sends no money. To stop it: Actions > Settle prize tickets > Disable workflow.
+on:
+  schedule: [{cron: '3-59/10 * * * *'}]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['prizes/**', 'public/prizes.json', 'public/rules.mjs', '.github/workflows/settle.yml']
+permissions:
+  contents: write
+concurrency: {group: settle, cancel-in-progress: false}
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Settle and save
+        run: |
+          set -euo pipefail
+          git config user.name rushware-settle
+          git config user.email rushware-settle@users.noreply.github.com
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch -q --depth 1 origin data:refs/remotes/origin/data
+            git worktree add -q -B data ../data origin/data
+          else
+            git worktree add -q --detach ../data
+            git -C ../data checkout -q --orphan data
+            git -C ../data rm -rfq .
+          fi
+          cp ../data/results.json /tmp/old.json 2>/dev/null || echo '{}' > /tmp/old.json
+          node prizes/settle.mjs "$(realpath ../data)/results.json"
+          # Save when something changed, or once an hour so the site knows this is still running.
+          node -e "const r=f=>JSON.parse(require('fs').readFileSync(f)),a=r('/tmp/old.json'),b=r('../data/results.json'),k=o=>JSON.stringify({...o,at:0,balance:0});process.exit(k(a)!==k(b)||b.at-(a.at||0)>3300?0:1)" || { echo 'Nothing new.'; exit 0; }
+          cd ../data && git add results.json && git commit -qm "Results" && git push -q origin data

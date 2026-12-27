@@ -37,9 +37,9 @@ To open:
 
 1. Create a fresh wallet for the pot and put RUSH or USDC in it, plus a little SOL for fees.
 2. In `public/prizes.json`, set `treasury` to its address and `open` to `true`.
-3. Run `node prizes/settle.mjs` (Node 20 or newer) and commit `public/results.json`.
+3. Push to `main`. The GitHub job in `.github/workflows/settle.yml` settles tickets about every 10 minutes and saves `results.json` to the `data` branch.
 
-The site only accepts tickets while `results.json` is under 6 hours old and shows the wallet funded, so `settle.mjs` has to keep running, by hand or on a schedule. It holds no keys and sends nothing. It prints who to pay, and marks a win as paid once it sees the RUSH arrive from the pot wallet.
+The site only accepts tickets while `results.json` is under 6 hours old and shows the wallet funded, so if the job stops, tickets pause. `settle.mjs` holds no keys and sends nothing. It prints who to pay, and marks a win as paid once it sees the RUSH arrive from the pot wallet.
 
 `pot` is the total ever put up for prizes, not what is left. When you top up by $25, raise it by 25. `day` is the most that can be won per UTC day. If you change prizes, update the table in `docs.html` too.
 

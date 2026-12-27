@@ -9,5 +9,5 @@
   "blocks": 7,
   "prizes": {"3": 1, "4": 3, "5": 10},
   "ageDays": 30,
-  "results": "results.json"
+  "results": "https://raw.githubusercontent.com/Sticksimsai/rushware/data/results.json"
 }
