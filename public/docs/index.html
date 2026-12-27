@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rushware docs</title>
+  <meta name="description" content="Prizes, rules and payouts for Rushware’s free tickets.">
+  <link rel="canonical" href="https://rushware.xyz/docs/">
+  <meta property="og:title" content="Rushware docs">
+  <meta property="og:image" content="https://rushware.xyz/share.jpg">
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="/"><img src="/logo.svg" alt="" width="36" height="36">Rushware</a>
+  <nav><a href="/">Play</a><a class="x" href="https://x.com/rushwaresol" aria-label="Rushware on X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zm-1.2 17.5h1.8L7.1 4.1h-2z"/></svg></a></nav>
+</header>
+<main class="wrap">
+<article class="doc">
+  <h1>Docs</h1>
+  <p>Rushware is a free prize game that follows the live rounds of <a href="https://satrush.io/">Sat Rush</a>, a 21-block game on Solana.</p>
+
+  <section id="prizes"><h2>Prizes</h2>
+    <p>Pick 7 blocks. Your ticket follows five live rounds and ends at the first miss. You win the highest prize you reach.</p>
+    <table>
+      <tr><th>Hits in a row</th><th>Prize</th><th>Chance</th></tr>
+      <tr><td>3</td><td>$1</td><td>1 in 27</td></tr>
+      <tr><td>4</td><td>$3</td><td>1 in 81</td></tr>
+      <tr><td>5</td><td>$10</td><td>1 in 243</td></tr>
+    </table>
+    <p>The pot starts at $50 and pays up to $10 a day, counted from midnight UTC. Prizes go in the order tickets were entered. If less is left than you won, you get what remains, which can be nothing.</p>
+  </section>
+
+  <section id="rules"><h2>Rules</h2>
+    <ul>
+      <li>Free to enter. You never need to buy, stake or hold anything. Solana’s network fee is usually well under 1¢.</li>
+      <li>You must be 18 or over, and free prize draws must be allowed where you live.</li>
+      <li>One person, one wallet, three tickets a day.</li>
+      <li>To win, your wallet needs at least 30 days of history before the ticket.</li>
+      <li>Your ticket must reach Solana at least 10 seconds before its first draw.</li>
+      <li>If Sat Rush doesn’t publish a result within a day, the ticket is void.</li>
+    </ul>
+    <p>Questions or problems: <a href="https://github.com/Sticksimsai/rushware/issues">open an issue on GitHub</a>.</p>
+  </section>
+
+  <section id="payouts"><h2>Payouts</h2>
+    <p>Prizes are turned into RUSH at the market price when the ticket is settled, then sent by hand to the wallet that entered. The home page lists winners with a link to each payment. RUSH’s price can move either way.</p>
+    <p>Pot wallet: <a href="https://solscan.io/account/GJpuXd7Zocuv4V2yf8zaoxoe7GruMBHTzNzXTEBnJ2vR"><code>GJpuXd7Zocuv4V2yf8zaoxoe7GruMBHTzNzXTEBnJ2vR</code></a></p>
+  </section>
+
+  <section id="fair"><h2>Is it fair?</h2>
+    <p>Winning blocks come from Sat Rush, not from us. Each ticket is a public Solana transaction holding your round and picks, so nobody can change it after a draw. It sends 0 SOL to yourself. If your wallet shows anything else leaving, reject it.</p>
+    <p>The code that picks winners is <a href="https://github.com/Sticksimsai/rushware/tree/main/prizes">open on GitHub</a>.</p>
+  </section>
+
+  <section id="paid"><h2>Paid rounds</h2>
+    <p>Not open. The home page shows how one could pay, but nothing can be staked. They would need a gambling licence, age checks and an audit first.</p>
+  </section>
+
+  <section id="token"><h2>Is there a Rushware coin?</h2>
+    <p>Not yet. One is planned, and its trading fees are meant to top up the pot. You won’t need it to enter. Until its address is on this page, treat anything sold under this name as fake.</p>
+  </section>
+</article>
+</main>
+<footer class="wrap"><a href="/">Play</a><a href="https://github.com/Sticksimsai/rushware">GitHub</a><a href="https://x.com/rushwaresol">X</a><p>Not affiliated with Sat Rush.</p></footer>
+</body>
+</html>
