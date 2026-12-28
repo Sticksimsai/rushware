@@ -1,5 +1,5 @@
 {
-  "open": true,
+  "open": false,
   "treasury": "GJpuXd7Zocuv4V2yf8zaoxoe7GruMBHTzNzXTEBnJ2vR",
   "marker": "BnQ9ooHDHVhtWUGN14fyzQV38BmRFvq6wpcfyVKd4syi",
   "pot": 50,
@@ -8,6 +8,6 @@
   "blocks": 7,
   "prizes": {"3": 1, "4": 3, "5": 10},
   "ageDays": 30,
-  "token": {"open": true, "coin": "J3hQnasGbtV7fgRSfEQDizU6aaWpbV5dnjJgKfHDRKsU", "wallet": "GJpuXd7Zocuv4V2yf8zaoxoe7GruMBHTzNzXTEBnJ2vR"},
+  "token": {"open": false, "coin": "J3hQnasGbtV7fgRSfEQDizU6aaWpbV5dnjJgKfHDRKsU", "wallet": "GJpuXd7Zocuv4V2yf8zaoxoe7GruMBHTzNzXTEBnJ2vR"},
   "results": "https://raw.githubusercontent.com/Sticksimsai/rushware/data/results.json"
 }
